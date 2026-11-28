@@ -1,0 +1,20 @@
+name = "dsa-analysis"
+version = "0.1.0"
+defaultTargets = ["DsaAnalysis"]
+
+# mathlib is pinned to the same tag as the other ../ projects so its build is shared
+# via Lake's artifact cache (see ../README.md). Bump them together.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# cslib's tag must equal mathlib's (cslib v4.36.0 is built against mathlib v4.36.0).
+[[require]]
+name = "cslib"
+scope = "leanprover"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DsaAnalysis"
+
