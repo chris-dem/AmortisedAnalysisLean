@@ -24,13 +24,9 @@ def potential_of_amortised (c : ℕ) [NeZero c] : PotentialMethod (DynArray c) w
   amort_cons := by
     intro arr op _
     have := arr.valid
-    -- cases op <;> simp only [DynArray] <;> (try split_ifs) <;> (try dsimp only) <;> omega
-    cases op  with
-      | delete => simp [DynArray] ;omega
-      | other => simp [DynArray]
-      | add => 
-        simp [DynArray]
-        split_ifs <;> dsimp <;> omega
+    cases op <;> simp only [DynArray] <;> (try split_ifs) <;> (try dsimp only) <;> omega
+
+
 
 /-- What the `AmortisedAnalysisMethod` instance gives you once the fields are filled in. -/
 example (c : ℕ) [NeZero c] : ∃ k, ∀ ops, (DynArray c).totalCost ops ≤
