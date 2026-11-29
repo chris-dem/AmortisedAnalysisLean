@@ -26,6 +26,7 @@ Everything builds and has no `sorry`s.
 | `DsaAnalysis/TwoStackQueue/TSQueueBanker.lean` | Banker's-method analysis of the two-stack queue |
 | `DsaAnalysis/TwoStackQueue/Visualise.lean` | Infoview pictures of two-stack-queue runs |
 | `DsaAnalysis/Visualise/Basic.lean` | `#html` pictures of runs: states, costs, potential, cost chart |
+| `DsaAnalysis/Visualise/Goal.lean` | Infoview pictures of the states in a proof goal |
 
 ## Framework
 
@@ -109,6 +110,28 @@ amortised cost. A step where `cost + Φ(after) ≤ amortised + Φ(before)` fails
 
 To draw another structure, give its state type a `Drawable` instance and its operation type a
 `ToString` instance.
+
+### Inside proofs
+
+`DsaAnalysis/Visualise/Goal.lean` draws the states that appear in a proof goal. A file that
+imports a structure's `Visualise` module turns it on with
+
+```lean
+show_panel_widgets [local ProofWidgets.GoalTypePanel, local ProofWidgets.SelectionPanel]
+```
+
+(`PotentialDynArray.lean` and `TSQueueBanker.lean` already do). The infoview then draws the
+main goal, and shift-clicking a subterm or hypothesis draws just that.
+
+Each step in the goal, written `D.tr s op` or `D.cost op s`, gets one card per case: the case's
+condition and the step's cost in that case, then the state before and after, with what was
+added, moved or removed marked. While `op` is a variable there is a set of cards per operation,
+and cases that a hypothesis rules out (as after `split_ifs`) are left out. Symbolic counts are
+drawn as `■ ■ ⋯ ■` with the count underneath; counts that are numerals, closed terms, or fixed
+by a hypothesis such as `(s.out_stack == 0) = true` are drawn as that many cells.
+
+To draw another structure in proofs, register a presenter built with `statePresenter` and a
+`GoalDrawing`, as `dynamicArrayPresenter` does.
 
 ## Building
 
