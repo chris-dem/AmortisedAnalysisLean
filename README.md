@@ -21,6 +21,11 @@ Everything builds and has no `sorry`s.
 | `DsaAnalysis/DynamicArray/Basic.lean` | Doubling dynamic array as a `DataStructure` |
 | `DsaAnalysis/DynamicArray/PotentialDynArray.lean` | Potential-method analysis of the dynamic array |
 | `DsaAnalysis/DynamicArray/OldMethod.lean` | Standalone direct analysis of the dynamic array |
+| `DsaAnalysis/DynamicArray/Visualise.lean` | Infoview pictures of dynamic-array runs |
+| `DsaAnalysis/TwoStackQueue/Basic.lean` | Queue made of two stacks as a `DataStructure` |
+| `DsaAnalysis/TwoStackQueue/TSQueueBanker.lean` | Banker's-method analysis of the two-stack queue |
+| `DsaAnalysis/TwoStackQueue/Visualise.lean` | Infoview pictures of two-stack-queue runs |
+| `DsaAnalysis/Visualise/Basic.lean` | `#html` pictures of runs: states, costs, potential, cost chart |
 
 ## Framework
 
@@ -84,6 +89,26 @@ after `n` appends to an empty array of capacity `c + 1`. It proves:
 - `build_cost`: the exact total cost, `n + 3 * (capacity − (c + 1))`;
 - `amortised_linear`: the total cost is at most `7 * n`;
 - `amortised_linear_sharp`: a sharper bound, attained just after a resize.
+
+## Visualisation
+
+`DsaAnalysis/Visualise/Basic.lean` draws runs in the infoview with ProofWidgets (already a
+Mathlib dependency). Put the cursor on a `#html` command:
+
+```lean
+#html (DynArray 1).visualise (List.replicate 9 .add)
+#html (potential_of_amortised 1).visualise [.add, .add, .delete, .add]
+#html banker_of_amortised_two_stack.visualise [.push, .push, .pop, .pop]
+```
+
+Each step shows the operation, a picture of the new state with the change marked (added,
+copied/moved, removed), and its cost. With a `PotentialMethod` or `BankerMethod`, it also shows
+the amortised cost and the potential or credit, and a chart compares total cost with total
+amortised cost. A step where `cost + Φ(after) ≤ amortised + Φ(before)` fails is marked ✗, so
+`D.visualise ops (some { φ := …, amort := … })` can test a potential before it is proved.
+
+To draw another structure, give its state type a `Drawable` instance and its operation type a
+`ToString` instance.
 
 ## Building
 
