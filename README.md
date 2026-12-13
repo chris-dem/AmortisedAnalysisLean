@@ -1,4 +1,4 @@
-# dsa-analysis
+# Amortised Analysis of Datastructures in Lean
 
 Amortised analysis of data structures in Lean 4, built on
 [cslib](https://github.com/leanprover/cslib) and Mathlib.
